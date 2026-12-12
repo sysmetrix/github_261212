@@ -1,0 +1,131 @@
+{
+  "regions": ["서울", "부산", "강릉", "제주도"],
+  "places": [
+    {
+      "region": "서울",
+      "name": "경복궁",
+      "desc": "조선 왕조의 으뜸 법궁, 경회루가 상징",
+      "kind": "궁궐",
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108422"
+    },
+    {
+      "region": "서울",
+      "name": "창덕궁",
+      "desc": "유네스코 세계유산으로 등재된 조선의 궁궐",
+      "kind": "궁궐",
+      "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=825360fc-64a1-4b14-bc32-9f9b83aa8201"
+    },
+    {
+      "region": "서울",
+      "name": "북한산",
+      "desc": "백운대·인수봉·만경대 세 봉우리의 국립공원",
+      "kind": "산",
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81546"
+    },
+    {
+      "region": "서울",
+      "name": "남산서울타워",
+      "desc": "남산 위에서 서울을 360도로 내려다보는 전망대",
+      "kind": "전망대",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=ad931739-fca3-4135-a878-cc7fb82920ba"
+    },
+    {
+      "region": "서울",
+      "name": "국립중앙박물관",
+      "desc": "한국 역사와 문화를 한곳에 모은 대표 박물관",
+      "kind": "박물관",
+      "source": "https://www.wikitree.co.kr/articles/1022222"
+    },
+    {
+      "region": "부산",
+      "name": "해운대해수욕장",
+      "desc": "부산을 대표하는 국내 최대 여름 휴양지",
+      "kind": "해수욕장",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "태종대",
+      "desc": "바다 절경이 펼쳐지는 부산 대표 명승지",
+      "kind": "명승지",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "감천문화마을",
+      "desc": "‘부산의 마추픽추’로 불리는 체험형 마을",
+      "kind": "마을",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "송도해수욕장",
+      "desc": "대한민국 제1호 해수욕장",
+      "kind": "해수욕장",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "자갈치시장",
+      "desc": "부산 특유의 정겨운 분위기의 전통 어시장",
+      "kind": "시장",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "마린시티",
+      "desc": "스카이라인과 화려한 야경이 돋보이는 해안 지구",
+      "kind": "야경",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "해동용궁사",
+      "desc": "산이 아닌 바닷가에 자리한 해안 사찰",
+      "kind": "사찰",
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618"
+    },
+    {
+      "region": "강릉",
+      "name": "경포대",
+      "desc": "경포호를 내려다보는 관동팔경의 누각",
+      "kind": "누각",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=babcea7b-a8e6-4a30-9e33-f783ad33fe79"
+    },
+    {
+      "region": "강릉",
+      "name": "정동진",
+      "desc": "바다와 가장 가까운 역이 있는 일출 명소",
+      "kind": "해변",
+      "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=03c0a3c8-82c9-4fe8-aeab-adf5e613822b"
+    },
+    {
+      "region": "강릉",
+      "name": "오죽헌",
+      "desc": "율곡 이이와 신사임당이 태어난 집",
+      "kind": "고택",
+      "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    },
+    {
+      "region": "강릉",
+      "name": "안목커피거리",
+      "desc": "바다를 보며 커피를 즐기는 카페 거리",
+      "kind": "커피거리",
+      "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    },
+    {
+      "region": "강릉",
+      "name": "주문진",
+      "desc": "신선한 수산물을 맛보는 활기찬 항구",
+      "kind": "항구",
+      "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    },
+    {
+      "region": "강릉",
+      "name": "선교장",
+      "desc": "조선시대 전통 가옥의 멋이 남은 고택",
+      "kind": "고택",
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=473883"
+    }
+  ]
+}

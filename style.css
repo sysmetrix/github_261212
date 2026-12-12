@@ -1,0 +1,99 @@
+:root {
+  --blue-700: #0b3d91;
+  --blue-600: #1556c0;
+  --blue-500: #1f6feb;
+  --blue-100: #dbe8ff;
+  --blue-50: #f2f7ff;
+  --text: #14233c;
+  --muted: #5a6a85;
+  --card-bg: #ffffff;
+  --border: #d3e1fb;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--blue-50);
+  line-height: 1.5;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  color: #fff;
+  padding: 40px 20px 48px;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; }
+.intro { margin: 0 0 6px; font-size: 1.05rem; opacity: 0.92; }
+h1 { margin: 0; font-size: 2.4rem; letter-spacing: -0.02em; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 28px 20px 8px; }
+.section-title { margin: 0 0 12px; font-size: 1.1rem; color: var(--blue-700); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid var(--blue-500);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-600);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+.chip:hover { background: var(--blue-100); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--blue-500); color: #fff; }
+.chip:focus-visible, .card a:focus-visible { outline: 3px solid var(--blue-700); outline-offset: 2px; }
+
+.status { margin: 22px 0 14px; color: var(--muted); }
+.status.error { color: #b3261e; font-weight: 600; }
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--blue-500);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(11, 61, 145, 0.07);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; font-size: 1.2rem; }
+.kind {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+}
+.desc { margin: 0; color: var(--text); }
+.card a {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.88rem;
+  color: var(--blue-600);
+}
+
+.footer { max-width: 960px; margin: 32px auto 0; padding: 0 20px 36px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.9rem; }
+  .hero { padding: 28px 16px 34px; }
+}
