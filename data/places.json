@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주도"],
+  "regions": ["서울", "부산", "강릉", "경주", "제주도"],
   "places": [
     {
       "region": "서울",
@@ -162,6 +162,78 @@
       "source": "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltView.do?crsSn=473883",
       "lat": 37.7856,
       "lng": 128.8856
+    },
+    {
+      "region": "경주",
+      "name": "불국사",
+      "desc": "석굴암과 함께 세계유산이 된 신라의 대표 사찰",
+      "kind": "사찰",
+      "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=1d4146e7-8d1a-47f0-9db7-80c11c6852bb",
+      "lat": 35.7898,
+      "lng": 129.3320
+    },
+    {
+      "region": "경주",
+      "name": "석굴암",
+      "desc": "751년에 짓기 시작한 신라의 석굴 사원",
+      "kind": "석굴",
+      "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=1d4146e7-8d1a-47f0-9db7-80c11c6852bb",
+      "lat": 35.7949,
+      "lng": 129.3495
+    },
+    {
+      "region": "경주",
+      "name": "첨성대",
+      "desc": "선덕여왕 때 만든 동양에서 가장 오래된 천문대",
+      "kind": "천문대",
+      "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4729",
+      "lat": 35.8347,
+      "lng": 129.2190
+    },
+    {
+      "region": "경주",
+      "name": "동궁과 월지",
+      "desc": "문무왕 때 조성된 신라 왕실의 별궁과 연못",
+      "kind": "별궁터",
+      "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4729",
+      "lat": 35.8346,
+      "lng": 129.2269
+    },
+    {
+      "region": "경주",
+      "name": "대릉원",
+      "desc": "신라 고분 23기가 모인 경주 최대 고분군",
+      "kind": "고분",
+      "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4729",
+      "lat": 35.8387,
+      "lng": 129.2128
+    },
+    {
+      "region": "경주",
+      "name": "국립경주박물관",
+      "desc": "신라 천년의 역사를 한눈에 보는 박물관",
+      "kind": "박물관",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=56a55559-7cb2-4e5e-97b0-02de82ab79b2",
+      "lat": 35.8296,
+      "lng": 129.2285
+    },
+    {
+      "region": "경주",
+      "name": "양동마을",
+      "desc": "조선시대 고택이 모여 있는 세계유산 집성촌",
+      "kind": "민속마을",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=507a7086-fab6-4f76-bb3a-dbc8b791a590",
+      "lat": 36.0000,
+      "lng": 129.2570
+    },
+    {
+      "region": "경주",
+      "name": "보문호",
+      "desc": "산책로가 이어진 보문관광단지의 중심 호수",
+      "kind": "호수",
+      "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=af29db40-900f-4380-b049-9c0153b54e53",
+      "lat": 35.8420,
+      "lng": 129.2890
     }
   ]
 }
