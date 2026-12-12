@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="사진 준비 중">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbe8ff"/>
+      <stop offset="1" stop-color="#b9d2fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="470" cy="100" r="38" fill="#f2f7ff"/>
+  <path d="M0 300 L150 170 L235 255 L350 130 L500 300 Z" fill="#1f6feb" opacity="0.55"/>
+  <path d="M250 300 L420 190 L560 300 Z" fill="#0b3d91" opacity="0.7"/>
+  <rect y="300" width="640" height="60" fill="#1556c0" opacity="0.35"/>
+  <text x="320" y="338" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#0b3d91" opacity="0.8">사진 준비 중</text>
+</svg>
