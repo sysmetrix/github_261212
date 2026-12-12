@@ -54,6 +54,28 @@ h1 { margin: 0; font-size: 2.4rem; letter-spacing: -0.02em; }
 
 :focus-visible { outline: 3px solid var(--primary-strong); outline-offset: 2px; }
 
+/* 실내만 보기 스위치 */
+.filters { margin-top: 14px; }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 18px 6px 14px;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-mid);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.toggle:hover { background: var(--primary-soft); }
+.toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.toggle.on { background: var(--primary); color: #fff; }
+.toggle.on input { accent-color: #fff; }
+.toggle:focus-within { outline: 3px solid var(--primary-strong); outline-offset: 2px; }
+
 /* 왼쪽 카드 목록 + 오른쪽 지도 */
 .layout {
   display: grid;

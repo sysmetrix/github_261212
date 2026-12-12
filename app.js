@@ -10,10 +10,13 @@ const regionsEl = document.getElementById("regions");
 const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 const mapEl = document.getElementById("map");
+const indoorEl = document.getElementById("indoor-only");
+const indoorToggleEl = document.getElementById("indoor-toggle");
 
 let places = [];
 let currentRegion = null;
 let activeIndex = null;
+let indoorOnly = false;
 let map = null;
 let markerLayer = null;
 const markers = new Map();  // 장소 번호 -> 지도 핀
@@ -163,6 +166,29 @@ function makeCard(place, index) {
 
 /* ---------- 선택 상태 ---------- */
 
+// 지금 화면에 보여 줄 장소 번호들. region이 null이면 전체, '실내만 보기'가 켜져 있으면 indoor가 true인 곳만.
+function visibleIndices(region) {
+  const list = [];
+  places.forEach((p, i) => {
+    if (region !== null && p.region !== region) return;
+    if (indoorOnly && p.indoor !== true) return;
+    list.push(i);
+  });
+  return list;
+}
+
+function regionStatus(region, count) {
+  if (!places.some((p) => p.region === region)) {
+    return `${region}의 장소는 아직 준비 중이에요.`;
+  }
+  if (indoorOnly) {
+    return count === 0
+      ? `${region}에는 비 오는 날 갈 만한 실내 장소가 아직 없어요.`
+      : `${region}에서 비 와도 갈 만한 실내 ${count}곳`;
+  }
+  return `${region}에서 갈 만한 곳 ${count}곳`;
+}
+
 function setActive(index) {
   if (activeIndex !== null) {
     if (map && markers.has(activeIndex)) markers.get(activeIndex).setIcon(pinIcon(false));
@@ -177,17 +203,31 @@ function setActive(index) {
   }
 }
 
-function selectRegion(region) {
-  currentRegion = region;
-  setActive(null);
-
+function markRegionButtons(region) {
   for (const btn of regionsEl.querySelectorAll(".chip")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.region === region));
   }
+}
 
-  const indices = [];
-  places.forEach((p, i) => { if (p.region === region) indices.push(i); });
+// 지역을 고르지 않은 처음 상태: 카드는 비우고 지도에는 (필터에 맞는) 모든 장소를 보여 줍니다.
+function showOverview() {
+  currentRegion = null;
+  setActive(null);
+  markRegionButtons(null);
+  cardEls.clear();
+  cardsEl.replaceChildren();
+  showMarkers(visibleIndices(null), null);
+  setStatus(indoorOnly
+    ? "실내 장소만 지도에 표시했어요. 지역을 고르면 카드가 나와요."
+    : "위에서 지역을 고르거나, 지도의 파란 점을 눌러 보세요.");
+}
 
+function selectRegion(region) {
+  currentRegion = region;
+  setActive(null);
+  markRegionButtons(region);
+
+  const indices = visibleIndices(region);
   cardEls.clear();
   const cards = indices.map((i) => {
     const card = makeCard(places[i], i);
@@ -196,10 +236,7 @@ function selectRegion(region) {
   });
   cardsEl.replaceChildren(...cards);
   showMarkers(indices, region);
-
-  setStatus(indices.length === 0
-    ? `${region}의 장소는 아직 준비 중이에요.`
-    : `${region}에서 갈 만한 곳 ${indices.length}곳`);
+  setStatus(regionStatus(region, indices.length));
 }
 
 function selectPlace(index, { fromMap = false } = {}) {
@@ -235,6 +272,15 @@ function renderRegions(regions) {
   regionsEl.replaceChildren(...buttons);
 }
 
+function applyIndoorFilter() {
+  indoorOnly = indoorEl.checked;
+  indoorToggleEl.classList.toggle("on", indoorOnly);
+  if (currentRegion !== null) selectRegion(currentRegion);
+  else showOverview();
+}
+
+indoorEl.addEventListener("change", applyIndoorFilter);
+
 async function init() {
   try {
     // 장소 목록이 새로 올라오면 바로 보이도록, 매번 바뀐 게 있는지 서버에 먼저 확인합니다
@@ -247,8 +293,7 @@ async function init() {
     places = data.places;
     renderRegions(data.regions);
     initMap();
-    showMarkers([...markers.keys()], null); // 처음에는 모든 장소를 지도에 보여 줍니다
-    setStatus("위에서 지역을 고르거나, 지도의 파란 점을 눌러 보세요.");
+    applyIndoorFilter(); // 브라우저가 스위치 상태를 기억하고 있을 수 있어서, 현재 상태에 맞춰 처음 화면을 그립니다
   } catch (err) {
     console.error(err);
     setStatus(
