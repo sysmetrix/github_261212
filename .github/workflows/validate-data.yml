@@ -1,0 +1,21 @@
+name: Validate data
+
+# PR 을 올리거나 새 커밋을 올릴 때마다 장소 데이터를 검사합니다.
+# 브랜치 보호 규칙에서 필수 검사로 지정할 이름은 아래 job 의 name 입니다.
+# (paths 필터를 두지 않은 이유: 필수 검사는 PR 마다 실행돼야 해서, 일부 PR 에서 빠지면 병합이 막힙니다.)
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-places:
+    name: validate-places
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check data/places.json
+        run: python3 scripts/validate_places.py
