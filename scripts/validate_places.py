@@ -5,6 +5,7 @@
   - 모든 장소에 region, name, desc 가 비어 있지 않은 문자열로 있는가
   - indoor 가 true 또는 false 인가
   - image 가 있으면 실제 이미지로 열리는가 (image 는 선택 항목)
+      · image 가 있으면 imageCredit(작성자 · 라이선스)도 있어야 합니다
       · http(s) 주소: 응답이 200이고 Content-Type 이 image/* 여야 합니다
       · 상대 경로(예: images/placeholder.svg): 저장소에 그 파일이 있어야 합니다
 
@@ -14,6 +15,7 @@ GitHub Actions 에서는 ::error 주석으로도 보입니다.
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -38,9 +40,12 @@ def fail(path, label, message):
 def check_remote_image(url):
     """이미지로 열리면 None, 아니면 이유를 돌려줍니다."""
     last = "알 수 없는 오류"
-    for _ in range(2):  # 일시적인 네트워크 오류를 한 번 봐 줍니다
+    use_get = False
+    for _ in range(3):  # 일시적인 오류는 두 번까지 다시 해 봅니다
+        time.sleep(0.3)  # 같은 서버에 연달아 요청하다 막히지 않도록
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "places-data-check/1.0"})
+            method = "GET" if use_get else "HEAD"
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": "places-data-check/1.0"})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
                 ctype = (res.headers.get("Content-Type") or "").split(";")[0].strip().lower()
                 if res.status != 200:
@@ -49,6 +54,14 @@ def check_remote_image(url):
                     return f"이미지가 아니에요 (Content-Type: {ctype or '없음'})"
                 return None
         except urllib.error.HTTPError as e:
+            if e.code in (403, 405, 501) and not use_get:
+                use_get = True  # HEAD 를 받아 주지 않는 서버는 GET 으로 다시 확인
+                last = f"HTTP {e.code}"
+                continue
+            if e.code in (429, 500, 502, 503, 504):
+                last = f"HTTP {e.code}"
+                time.sleep(3)
+                continue
             return f"HTTP {e.code}"
         except Exception as e:  # 시간 초과, 이름 확인 실패 등
             last = f"열 수 없어요 ({type(e).__name__}: {e})"
@@ -103,6 +116,9 @@ def main():
             fail(path, label, f"indoor 는 true 또는 false 여야 해요 (지금 값: {place.get('indoor')!r})")
         if "image" in place:
             check_image(path, label, place["image"])
+            credit = place.get("imageCredit")
+            if not isinstance(credit, str) or not credit.strip():
+                fail(path, label, "image 를 쓰려면 imageCredit(작성자 · 라이선스)도 적어야 해요")
     return finish(len(places))
 
 

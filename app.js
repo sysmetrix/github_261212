@@ -117,9 +117,57 @@ function showMarkers(indices, region) {
 
 /* ---------- 카드 ---------- */
 
+// 사진이 없거나 열리지 않을 때 대신 보여 주는 임시 그림
+const PLACEHOLDER = "images/placeholder.svg";
+
+function makePhoto(place) {
+  const fig = document.createElement("figure");
+  fig.className = "photo";
+
+  const img = document.createElement("img");
+  img.loading = "lazy";
+  img.decoding = "async";
+  const credit = document.createElement("figcaption");
+
+  const showPlaceholder = () => {
+    img.src = PLACEHOLDER;
+    img.alt = ""; // 장식용 그림이라 화면 낭독기에서는 건너뜁니다
+    credit.remove();
+    fig.classList.add("placeholder");
+  };
+
+  if (isHttpUrl(place.image)) {
+    img.src = place.image;
+    img.alt = `${place.name} 사진`;
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", showPlaceholder, { once: true });
+    if (place.imageCredit) {
+      if (isHttpUrl(place.imageLink)) {
+        const a = document.createElement("a");
+        a.href = place.imageLink;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `사진: ${place.imageCredit}`;
+        a.addEventListener("click", (e) => e.stopPropagation());
+        credit.append(a);
+      } else {
+        credit.textContent = `사진: ${place.imageCredit}`;
+      }
+    }
+  } else {
+    showPlaceholder();
+  }
+
+  fig.append(img);
+  if (credit.childNodes.length) fig.append(credit);
+  return fig;
+}
+
 function makeCard(place, index) {
   const li = document.createElement("li");
   li.className = "card";
+
+  const photo = makePhoto(place);
 
   const head = document.createElement("div");
   head.className = "card-head";
@@ -160,7 +208,7 @@ function makeCard(place, index) {
     actions.append(link);
   }
 
-  li.append(head, desc, actions);
+  li.append(photo, head, desc, actions);
   return li;
 }
 
