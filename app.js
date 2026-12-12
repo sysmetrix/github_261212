@@ -237,7 +237,8 @@ function renderRegions(regions) {
 
 async function init() {
   try {
-    const res = await fetch(DATA_URL);
+    // 장소 목록이 새로 올라오면 바로 보이도록, 매번 바뀐 게 있는지 서버에 먼저 확인합니다
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!Array.isArray(data.regions) || !Array.isArray(data.places)) {
